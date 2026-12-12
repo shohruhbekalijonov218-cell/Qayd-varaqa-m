@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qayd varaqasi</title>
+<meta name="theme-color" content="#0a5c78">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+html { color-scheme: light dark; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+/* Layout: sticky bar with two tabs, one narrow column of form sections, archive as a plain list. Blue-teal ink on cool grey, like a school office stamp. */
+:root {
+  --bg: #eef3f5;
+  --surface: #ffffff;
+  --ink: #10222c;
+  --muted: #53666f;
+  --line: #d3dde2;
+  --accent: #0a5c78;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcedf3;
+  --danger: #b3261e;
+  --ok: #1d6b45;
+  --ok-soft: #dff1e7;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e171c; --surface: #16232a; --ink: #e6eef1; --muted: #9bb0b9; --line: #2a3b44;
+    --accent: #5cc0de; --accent-ink: #06212b; --accent-soft: #1b3844; --danger: #ff8a80;
+    --ok: #6fd3a0; --ok-soft: #173a2a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e171c; --surface: #16232a; --ink: #e6eef1; --muted: #9bb0b9; --line: #2a3b44;
+  --accent: #5cc0de; --accent-ink: #06212b; --accent-soft: #1b3844; --danger: #ff8a80;
+  --ok: #6fd3a0; --ok-soft: #173a2a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--font-body);
+  -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--surface); z-index: 10;
+}
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.top-in { max-width: 720px; margin: 0 auto; padding-block: 12px 0; }
+.brand { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.mark {
+  flex: none; width: 40px; height: 40px; border-radius: 8px; background: var(--accent); color: var(--accent-ink);
+  display: grid; place-items: center; font: 700 20px/1 var(--font-head);
+}
+.brand h1 { margin: 0; font: 700 19px/1.2 var(--font-head); letter-spacing: -0.01em; }
+.brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.tabs { display: flex; gap: 4px; margin-top: 10px; }
+.tab {
+  appearance: none; border: 0; background: none; color: var(--muted); cursor: pointer;
+  font: 600 14px/1 var(--font-body); padding: 12px 14px 11px; border-bottom: 3px solid transparent;
+}
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tab .count {
+  display: inline-block; min-width: 20px; padding: 2px 6px; margin-left: 6px; border-radius: 10px;
+  background: var(--accent-soft); color: var(--accent); font-size: 12px; text-align: center;
+}
+main {
+  max-width: 720px; margin: 0 auto; padding-block: 18px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.form { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px 18px 20px; }
+.sec { padding-top: 20px; margin-top: 4px; border-top: 1px solid var(--line); min-width: 0; }
+.sec:first-child { border-top: 0; margin-top: 0; }
+.sec > h2 { margin: 0 0 12px; font: 700 15px/1.3 var(--font-head); letter-spacing: 0.02em; text-transform: uppercase; color: var(--accent); }
+.sec > h2 small { display: block; margin-top: 2px; font: 400 12.5px/1.4 var(--font-body); text-transform: none; letter-spacing: 0; color: var(--muted); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid .wide { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field label, .lbl { font-size: 13px; font-weight: 600; color: var(--muted); }
+input[type=text], input[type=date], input[type=search], input[type=number], textarea {
+  width: 100%; min-width: 0; font: 400 16px/1.4 var(--font-body); color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-height: 44px;
+}
+textarea { resize: vertical; min-height: 84px; }
+input:focus-visible, textarea:focus-visible, button:focus-visible, .opt input:focus-visible + span {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.opts { display: grid; gap: 8px; }
+.opt { display: block; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opt span {
+  display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 9px 12px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg); line-height: 1.35;
+}
+.opt span::before {
+  content: ""; flex: none; width: 20px; height: 20px; border-radius: 4px; border: 2px solid var(--muted);
+  background: transparent center / 14px no-repeat;
+}
+.opt input:checked + span { border-color: var(--accent); background: var(--accent-soft); }
+.opt input:checked + span::before {
+  border-color: var(--accent); background-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.other { margin-top: 8px; }
+.actions { margin-top: 22px; display: grid; gap: 10px; }
+.btn {
+  appearance: none; cursor: pointer; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent);
+  color: var(--accent-ink); font: 600 16px/1 var(--font-body); min-height: 50px; padding: 0 18px;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.small { min-height: 40px; font-size: 14px; padding: 0 14px; }
+.btn.danger { border-color: var(--danger); color: var(--danger); background: transparent; }
+.btn[disabled] { opacity: 0.55; cursor: progress; }
+.saved {
+  background: var(--ok-soft); border: 1px solid var(--ok); border-radius: 10px; padding: 16px; display: grid; gap: 12px;
+}
+.saved strong { color: var(--ok); font: 700 16px/1.3 var(--font-head); }
+.saved p { margin: 0; font-size: 14px; color: var(--ink); }
+.saved .row { display: grid; gap: 10px; }
+.status { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+.list { display: grid; gap: 10px; margin-top: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.card-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.card-top b { font: 700 16px/1.3 var(--font-head); overflow-wrap: anywhere; }
+.card-top time { flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.card-sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 500; padding: 4px 9px; border-radius: 6px; }
+details.more { margin-top: 10px; font-size: 14px; }
+details.more summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 6px 0; }
+.kv { margin: 8px 0 0; display: grid; gap: 8px; }
+.kv div b { display: block; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.kv div span { white-space: pre-wrap; overflow-wrap: anywhere; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.empty { text-align: center; padding: 36px 16px; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; }
+.empty p { margin: 0 0 14px; }
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  max-width: min(92vw, 420px); background: var(--ink); color: var(--bg); padding: 11px 16px; border-radius: 8px;
+  font-size: 14px; z-index: 20; box-shadow: 0 6px 24px rgba(0,0,0,.25);
+}
+@media (max-width: 460px) { .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) { .opt span { transition: background .12s, border-color .12s; } }
+
+/* Printed sheet. Always paper-white so the PDF looks the same in both themes. */
+#sheet-host { position: fixed; left: -10000px; top: 0; width: 794px; pointer-events: none; }
+.sheet { width: 794px; min-height: 1123px; background: #ffffff; color: #14232b; padding: 44px 52px 40px; font: 400 13px/1.45 "Inter", Arial, sans-serif; display: flex; flex-direction: column; }
+.sheet * { box-sizing: border-box; }
+.sh-school { text-align: center; font-size: 12px; letter-spacing: 0.22em; font-weight: 600; color: #0a5c78; }
+.sh-title { text-align: center; margin: 8px 0 0; font: 700 17px/1.3 "Space Grotesk", "Inter", Arial, sans-serif; letter-spacing: 0.02em; text-transform: uppercase; }
+.sh-rule { height: 4px; border-top: 2px solid #14232b; border-bottom: 1px solid #14232b; margin: 14px 0 6px; }
+.sh-h { margin: 16px 0 8px; font: 700 12px/1.2 "Space Grotesk", "Inter", Arial, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #0a5c78; padding-bottom: 4px; border-bottom: 1px solid #c3d1d8; }
+.sh-info { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+.sh-info div { border-bottom: 1px solid #9fb2bb; padding-bottom: 3px; min-height: 36px; }
+.sh-info div.full { grid-column: 1 / -1; }
+.sh-info small { display: block; font-size: 10.5px; color: #5a6e77; letter-spacing: 0.03em; }
+.sh-info span { display: block; font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.sh-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
+.sh-checks .c { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; }
+.sh-checks .c.on { font-weight: 600; }
+.sh-checks .full { grid-column: 1 / -1; }
+.cb { flex: none; width: 14px; height: 14px; margin-top: 1px; border: 1.5px solid #14232b; border-radius: 2px; display: block; }
+.cb.on { background: #0a5c78; border-color: #0a5c78; }
+.cb svg { display: block; width: 100%; height: 100%; }
+.sh-text { min-height: 50px; padding: 4px 0 2px; white-space: pre-wrap; overflow-wrap: anywhere; background-image: repeating-linear-gradient(to bottom, transparent 0 21px, #b5c4cb 21px 22px); line-height: 22px; font-size: 13px; }
+.sh-lbl { font-size: 11px; color: #5a6e77; margin: 8px 0 0; letter-spacing: 0.03em; }
+.sh-foot { margin-top: auto; padding-top: 24px; display: flex; gap: 28px; align-items: flex-end; justify-content: space-between; }
+.sh-sign { flex: 1; display: grid; gap: 22px; }
+.sh-sign div { border-bottom: 1px solid #14232b; padding-bottom: 3px; min-height: 30px; font-size: 13px; }
+.sh-sign small { display: block; font-size: 10.5px; color: #5a6e77; }
+.sh-sign b { font-weight: 600; }
+.sh-qr { flex: none; text-align: center; width: 150px; }
+.sh-qr img { width: 112px; height: 112px; display: block; margin: 0 auto 6px; image-rendering: pixelated; }
+.sh-qr strong { display: block; font: 700 11px/1.2 "Space Grotesk", "Inter", Arial, sans-serif; letter-spacing: 0.1em; color: #0a5c78; }
+.sh-qr span { display: block; font-size: 12.5px; font-weight: 600; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">4</span>
+      <div>
+        <h1>Qayd varaqasi</h1>
+        <p>Andijon shahar 4-maktab · ma’naviy-ma’rifiy ishlar</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-yangi" aria-selected="true" aria-controls="view-yangi">Yangi varaq</button>
+      <button class="tab" role="tab" id="tab-arxiv" aria-selected="false" aria-controls="view-arxiv">Arxiv<span class="count" id="count">0</span></button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="view-yangi" role="tabpanel" aria-labelledby="tab-yangi">
+    <form id="f" class="form" autocomplete="off" novalidate>
+      <div class="sec">
+        <h2>1. O‘quvchi haqida ma’lumot</h2>
+        <div class="grid">
+          <div class="field"><label for="date">Sana</label><input type="date" id="date" name="date" required></div>
+          <div class="field"><label for="grade">Sinfi</label><input type="text" id="grade" name="grade" placeholder="Masalan, 8-A"></div>
+          <div class="field wide"><label for="name">O‘quvchining F.I.Sh.</label><input type="text" id="name" name="name" required placeholder="Familiya Ism" autocapitalize="words"></div>
+          <div class="field"><label for="birth">Tug‘ilgan yili</label><input type="text" id="birth" name="birth" inputmode="numeric" maxlength="4" placeholder="2012"></div>
+          <div class="field"><label for="teacher">Sinf rahbari</label><input type="text" id="teacher" name="teacher" autocapitalize="words"></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2>2. Murojaat yoki kelish sababi<small>Tegishlisiga belgi qo‘ying</small></h2>
+        <div class="opts" id="reasons"></div>
+        <div class="other field"><label for="reasonOther">Boshqa sabab</label><input type="text" id="reasonOther" name="reasonOther" placeholder="Yozing"></div>
+      </div>
+
+      <div class="sec">
+        <h2>3. Holat bo‘yicha ma’lumot</h2>
+        <div class="field"><label for="summary">Holatning qisqacha mazmuni</label><textarea id="summary" name="summary"></textarea></div>
+        <div class="field" style="margin-top:12px"><label for="others">Ishtirok etgan boshqa o‘quvchilar</label><input type="text" id="others" name="others"></div>
+      </div>
+
+      <div class="sec">
+        <h2>4. Ko‘rilgan chora-tadbirlar</h2>
+        <div class="opts" id="actionsList"></div>
+        <div class="other field"><label for="actionOther">Boshqa chora</label><input type="text" id="actionOther" name="actionOther" placeholder="Yozing"></div>
+      </div>
+
+      <div class="sec">
+        <h2>5. Qo‘shimcha izohlar</h2>
+        <div class="field"><textarea id="notes" name="notes" aria-label="Qo‘shimcha izohlar"></textarea></div>
+      </div>
+
+      <div class="sec">
+        <h2>6. Natija</h2>
+        <div class="field"><textarea id="result" name="result" aria-label="Natija"></textarea></div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn" id="save">Saqlash</button>
+        <div class="saved" id="saved" hidden>
+          <strong>Varaq arxivga saqlandi</strong>
+          <p>PDF qilib yuklab oling. Varaq arxivda doim turadi.</p>
+          <div class="row">
+            <button type="button" class="btn" id="dl-now">PDF yuklab olish</button>
+            <button type="button" class="btn ghost" id="new-one">Yangi varaq</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section id="view-arxiv" role="tabpanel" aria-labelledby="tab-arxiv" hidden>
+    <p class="status" id="status">Arxiv yuklanmoqda…</p>
+    <div class="card-actions" style="margin:0 0 12px">
+      <button type="button" class="btn small ghost" id="bk-out">Zaxira nusxa olish</button>
+      <button type="button" class="btn small ghost" id="bk-in">Zaxiradan tiklash</button>
+      <input type="file" id="bk-file" accept="application/json,.json" hidden>
+    </div>
+    <input type="search" id="q" placeholder="Ism yoki sinf bo‘yicha qidirish" aria-label="Qidirish">
+    <div class="list" id="list"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<div id="sheet-host" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var STAFF = "Alijonov Shohruhbek";
+  var QR_TEXT = "MAXSUS Xodim: " + STAFF;
+  var REASONS = [
+    "Maktabda janjal yoki mushtlashuv",
+    "Boshqa o‘quvchi bilan kelishmovchilik",
+    "Pul bilan bog‘liq holat",
+    "Birovning buyumini ruxsatsiz olish bo‘yicha murojaat",
+    "O‘quvchilar o‘rtasida haqorat yoki tahqirlash",
+    "Maktab ichki tartib-qoidalarini buzish",
+    "Dars qoldirish yoki sababsiz kechikish",
+    "O‘qituvchi bilan kelishmovchilik",
+    "Ota-ona bilan bog‘liq masala"
+  ];
+  var ACTIONS = [
+    "O‘quvchi bilan yakka tartibda suhbat o‘tkazildi",
+    "Tushuntirish ishlari olib borildi",
+    "Ota-onasi bilan bog‘lanildi",
+    "Sinf rahbari bilan suhbatlashildi",
+    "Maktab psixologiga yo‘naltirildi",
+    "Ma’muriyatga ma’lumot berildi"
+  ];
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var LS_KEY = "qayd.records.v1";
+
+  // ---------- state ----------
+  var records = [];
+  var mode = "loading"; // loading | cloud | local
+  var col = null;
+  var currentId = null;
+  var currentCreated = null;
+  var lastRecord = null;
+
+  // ---------- helpers ----------
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function fmtDate(iso) {
+    if (!iso) return "";
+    var p = String(iso).split("-");
+    return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : iso;
+  }
+  function newId() { return "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("#toast");
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 3800);
+  }
+  function lsRead() {
+    try { var v = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function lsWrite(arr) { try { localStorage.setItem(LS_KEY, JSON.stringify(arr)); } catch (e) {} }
+  function sortRecords() {
+    records.sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); });
+  }
+
+  // ---------- form build ----------
+  function optHtml(name, value, i) {
+    return '<label class="opt"><input type="checkbox" name="' + name + '" value="' + esc(value) + '"><span>' + esc(value) + "</span></label>";
+  }
+  $("#reasons").innerHTML = REASONS.map(function (r, i) { return optHtml("reason", r, i); }).join("");
+  $("#actionsList").innerHTML = ACTIONS.map(function (r, i) { return optHtml("action", r, i); }).join("");
+  $("#date").value = today();
+
+  function readForm() {
+    var fd = new FormData($("#f"));
+    var v = function (k) { return String(fd.get(k) || "").trim(); };
+    return {
+      date: v("date") || today(),
+      name: v("name"), grade: v("grade"), birth: v("birth"), teacher: v("teacher"),
+      reasons: fd.getAll("reason").map(String), reasonOther: v("reasonOther"),
+      summary: v("summary"), others: v("others"),
+      actions: fd.getAll("action").map(String), actionOther: v("actionOther"),
+      notes: v("notes"), result: v("result")
+    };
+  }
+  function resetForm() {
+    $("#f").reset();
+    $("#date").value = today();
+    currentId = null; currentCreated = null; lastRecord = null;
+    $("#saved").hidden = true;
+    $("#save").hidden = false;
+    $("#save").disabled = false;
+  }
+
+  // ---------- storage ----------
+  async function initStore() {
+    mode = "local";
+    records = lsRead(); sortRecords(); renderArchive();
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  }
+
+  async function saveRecord(rec) {
+    rec.id = currentId || newId();
+    rec.createdAt = currentCreated || new Date().toISOString();
+    if (mode === "cloud" && col) {
+      try {
+        await col.doc(rec.id).set(rec);
+        currentId = rec.id; currentCreated = rec.createdAt;
+        return true;
+      } catch (e) { /* fall through to local */ }
+    }
+    var arr = lsRead().filter(function (r) { return r.id !== rec.id; });
+    arr.push(rec); lsWrite(arr);
+    if (mode !== "cloud") { records = arr; sortRecords(); renderArchive(); }
+    currentId = rec.id; currentCreated = rec.createdAt;
+    return mode !== "cloud";
+  }
+
+  async function deleteRecord(id) {
+    if (mode === "cloud" && col) {
+      try { await col.doc(id).delete(); toast("Varaq o‘chirildi"); } catch (e) { toast("O‘chirib bo‘lmadi. Qayta urinib ko‘ring."); }
+      return;
+    }
+    records = lsRead().filter(function (r) { return r.id !== id; });
+    lsWrite(records); sortRecords(); renderArchive(); toast("Varaq o‘chirildi");
+  }
+
+  // ---------- archive ----------
+  function renderArchive() {
+    $("#count").textContent = String(records.length);
+    var st = $("#status");
+    if (mode === "loading") st.textContent = "Arxiv yuklanmoqda…";
+    else st.textContent = "Arxiv shu qurilmaning brauzerida saqlanadi. Vaqti-vaqti bilan zaxira nusxa oling.";
+    var q = $("#q").value.trim().toLowerCase();
+    var shown = records.filter(function (r) {
+      return !q || (String(r.name || "") + " " + String(r.grade || "")).toLowerCase().indexOf(q) !== -1;
+    });
+    var box = $("#list");
+    if (!records.length && mode !== "loading") {
+      box.innerHTML = '<div class="empty"><p>Hali varaq yo‘q. Birinchi varaqni to‘ldiring.</p><button class="btn small" type="button" data-go="yangi">Yangi varaq</button></div>';
+      return;
+    }
+    if (records.length && !shown.length) {
+      box.innerHTML = '<div class="empty"><p>Bunday o‘quvchi topilmadi.</p></div>';
+      return;
+    }
+    box.innerHTML = shown.map(function (r) {
+      var tags = (r.reasons || []).slice();
+      if (r.reasonOther) tags.push(r.reasonOther);
+      var tagHtml = tags.slice(0, 2).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+      if (tags.length > 2) tagHtml += "<li>+" + (tags.length - 2) + "</li>";
+      var acts = (r.actions || []).slice(); if (r.actionOther) acts.push(r.actionOther);
+      var kv = [];
+      if (r.birth) kv.push(["Tug‘ilgan yili", r.birth]);
+      if (r.teacher) kv.push(["Sinf rahbari", r.teacher]);
+      if (tags.length) kv.push(["Sabab", tags.join("; ")]);
+      if (r.summary) kv.push(["Holat", r.summary]);
+      if (r.others) kv.push(["Boshqa o‘quvchilar", r.others]);
+      if (acts.length) kv.push(["Chora-tadbirlar", acts.join("; ")]);
+      if (r.notes) kv.push(["Izoh", r.notes]);
+      if (r.result) kv.push(["Natija", r.result]);
+      return '<article class="card" data-id="' + esc(r.id) + '">' +
+        '<div class="card-top"><b>' + esc(r.name) + "</b><time>" + esc(fmtDate(r.date)) + "</time></div>" +
+        '<p class="card-sub">' + esc(r.grade ? r.grade + " sinf" : "Sinf kiritilmagan") + "</p>" +
+        (tagHtml ? '<ul class="tags">' + tagHtml + "</ul>" : "") +
+        (kv.length ? '<details class="more"><summary>Batafsil</summary><div class="kv">' +
+          kv.map(function (p) { return "<div><b>" + esc(p[0]) + "</b><span>" + esc(p[1]) + "</span></div>"; }).join("") +
+          "</div></details>" : "") +
+        '<div class="card-actions">' +
+        '<button class="btn small" type="button" data-act="pdf">PDF yuklab olish</button>' +
+        '<button class="btn small danger" type="button" data-act="del">O‘chirish</button>' +
+        "</div></article>";
+    }).join("");
+  }
+
+  $("#list").addEventListener("click", function (e) {
+    var go = e.target.closest("[data-go]");
+    if (go) { location.hash = "#" + go.getAttribute("data-go"); return; }
+    var btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    var card = btn.closest(".card");
+    var rec = records.filter(function (r) { return r.id === card.getAttribute("data-id"); })[0];
+    if (!rec) return;
+    var act = btn.getAttribute("data-act");
+    if (act === "pdf") { downloadPdf(rec, btn); return; }
+    if (act === "del") {
+      var wrap = card.querySelector(".card-actions");
+      wrap.innerHTML = '<span style="align-self:center;font-size:14px">O‘chirishni tasdiqlaysizmi?</span>' +
+        '<button class="btn small danger" type="button" data-act="del-yes">Ha, o‘chirish</button>' +
+        '<button class="btn small ghost" type="button" data-act="del-no">Bekor</button>';
+      return;
+    }
+    if (act === "del-yes") { deleteRecord(rec.id); return; }
+    if (act === "del-no") { renderArchive(); }
+  });
+  $("#q").addEventListener("input", renderArchive);
+
+  // ---------- sheet + PDF ----------
+  var CHECK = '<svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function cbHtml(on, label, extra) {
+    return '<div class="c' + (on ? " on" : "") + (extra ? " " + extra : "") + '"><span class="cb' + (on ? " on" : "") + '">' + (on ? CHECK : "") + "</span><span>" + esc(label) + "</span></div>";
+  }
+  function qrDataUrl() {
+    var q = new window.QRious({ value: QR_TEXT, size: 224, level: "M", padding: 0 });
+    return q.toDataURL("image/png");
+  }
+  function sheetHtml(r) {
+    var reasons = REASONS.map(function (t) { return cbHtml((r.reasons || []).indexOf(t) !== -1, t); }).join("") +
+      cbHtml(!!r.reasonOther, "Boshqa: " + (r.reasonOther || "_______________________________"), "full");
+    var actions = ACTIONS.map(function (t) { return cbHtml((r.actions || []).indexOf(t) !== -1, t); }).join("") +
+      cbHtml(!!r.actionOther, "Boshqa: " + (r.actionOther || "_______________________________"), "full");
+    return '<div class="sheet">' +
+      '<div class="sh-school">ANDIJON SHAHAR 4-MAKTAB</div>' +
+      '<div class="sh-title">Ma’naviy-ma’rifiy ishlar bo‘yicha qayd varaqasi</div>' +
+      '<div class="sh-rule"></div>' +
+      '<div class="sh-h">1. O‘quvchi haqida ma’lumot</div>' +
+      '<div class="sh-info">' +
+        '<div><small>Sana</small><span>' + esc(fmtDate(r.date)) + "</span></div>" +
+        '<div><small>Sinfi</small><span>' + esc(r.grade) + "</span></div>" +
+        '<div class="full"><small>O‘quvchining F.I.Sh.</small><span>' + esc(r.name) + "</span></div>" +
+        '<div><small>Tug‘ilgan yili</small><span>' + esc(r.birth) + "</span></div>" +
+        '<div><small>Sinf rahbari</small><span>' + esc(r.teacher) + "</span></div>" +
+      "</div>" +
+      '<div class="sh-h">2. Murojaat yoki kelish sababi</div><div class="sh-checks">' + reasons + "</div>" +
+      '<div class="sh-h">3. Holat bo‘yicha ma’lumot</div>' +
+      '<div class="sh-lbl">Holatning qisqacha mazmuni</div><div class="sh-text">' + esc(r.summary) + "</div>" +
+      '<div class="sh-lbl">Ishtirok etgan boshqa o‘quvchilar</div><div class="sh-text" style="min-height:24px">' + esc(r.others) + "</div>" +
+      '<div class="sh-h">4. Ko‘rilgan chora-tadbirlar</div><div class="sh-checks">' + actions + "</div>" +
+      '<div class="sh-h">5. Qo‘shimcha izohlar</div><div class="sh-text">' + esc(r.notes) + "</div>" +
+      '<div class="sh-h">6. Natija</div><div class="sh-text">' + esc(r.result) + "</div>" +
+      '<div class="sh-foot">' +
+        '<div class="sh-sign">' +
+          "<div><small>O‘quvchining imzosi</small></div>" +
+          "<div><small>Mas’ul xodim F.I.Sh.</small><b>" + esc(STAFF) + "</b></div>" +
+          "<div><small>Imzo</small></div>" +
+        "</div>" +
+        '<div class="sh-qr"><img alt="QR-kod" src="' + qrDataUrl() + '"><strong>MAXSUS XODIM</strong><span>' + esc(STAFF) + "</span></div>" +
+      "</div></div>";
+  }
+  async function makePdf(rec) {
+    var host = $("#sheet-host");
+    host.innerHTML = sheetHtml(rec);
+    var el = host.firstElementChild;
+    try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+    var img = el.querySelector(".sh-qr img");
+    if (img && !img.complete) await new Promise(function (ok) { img.onload = ok; img.onerror = ok; });
+    var canvas = await window.html2canvas(el, {
+      scale: 2, backgroundColor: "#ffffff", useCORS: true, windowWidth: 794, scrollX: 0, scrollY: 0,
+      onclone: function (doc) {
+        var h = doc.getElementById("sheet-host");
+        if (h) h.style.cssText = "position:absolute;left:0;top:0;width:794px;";
+      }
+    });
+    var jsPDF = window.jspdf.jsPDF;
+    var pdf = new jsPDF({ unit: "mm", format: "a4", compress: true });
+    var pw = 210, ph = 297;
+    var ih = canvas.height * pw / canvas.width;
+    var data = canvas.toDataURL("image/jpeg", 0.92);
+    var pages = Math.max(1, Math.ceil(ih / ph - 0.01));
+    for (var i = 0; i < pages; i++) {
+      if (i) pdf.addPage();
+      pdf.addImage(data, "JPEG", 0, -i * ph, pw, ih);
+    }
+    host.innerHTML = "";
+    return pdf.output("datauristring");
+  }
+  function fileName(rec) {
+    var n = String(rec.name || "oquvchi").replace(/[^\p{L}\p{N}]+/gu, "_").replace(/^_+|_+$/g, "").slice(0, 40) || "oquvchi";
+    return "Qayd_varaqasi_" + n + "_" + (rec.date || today()) + ".pdf";
+  }
+  async function downloadPdf(rec, btn) {
+    var label = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "Tayyorlanmoqda…"; }
+    try {
+      if (!window.html2canvas || !window.jspdf || !window.QRious) { toast("PDF kutubxonalari yuklanmadi. Internetni tekshirib, qayta oching."); return; }
+      var uri = await makePdf(rec);
+      var link = document.createElement("a");
+      link.href = uri; link.download = fileName(rec);
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
+      toast("PDF yuklab olinmoqda");
+    } catch (e) {
+      toast("PDF tayyorlanmadi. Qayta urinib ko‘ring.");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+    }
+  }
+
+  // ---------- form events ----------
+  $("#f").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var rec = readForm();
+    if (!rec.name) { toast("O‘quvchining F.I.Sh. kiriting"); $("#name").focus(); return; }
+    var btn = $("#save"); btn.disabled = true; btn.textContent = "Saqlanmoqda…";
+    var ok = await saveRecord(rec);
+    btn.textContent = "Saqlash"; btn.disabled = false;
+    lastRecord = rec;
+    $("#saved").hidden = false;
+    $("#save").hidden = true;
+    if (!ok) toast("Hisobga yozib bo‘lmadi, varaq shu brauzerda saqlandi");
+    $("#saved").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  });
+  $("#f").addEventListener("input", function () {
+    if (!$("#saved").hidden) { $("#saved").hidden = true; $("#save").hidden = false; }
+  });
+  $("#dl-now").addEventListener("click", function () { if (lastRecord) downloadPdf(lastRecord, this); });
+  $("#new-one").addEventListener("click", function () { resetForm(); window.scrollTo({ top: 0 }); });
+
+  // ---------- backup ----------
+  $("#bk-out").addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify(lsRead(), null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "Qayd_arxiv_zaxira_" + today() + ".json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    toast("Zaxira nusxa yuklab olinmoqda");
+  });
+  $("#bk-in").addEventListener("click", function () { $("#bk-file").click(); });
+  $("#bk-file").addEventListener("change", function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var inc = JSON.parse(String(rd.result));
+        if (!Array.isArray(inc)) throw new Error("bad");
+        var map = {};
+        lsRead().concat(inc).forEach(function (r) { if (r && r.id && r.name) map[r.id] = r; });
+        var all = Object.keys(map).map(function (k) { return map[k]; });
+        lsWrite(all); records = all; sortRecords(); renderArchive();
+        toast("Tiklandi: " + inc.length + " ta varaq");
+      } catch (e) { toast("Zaxira fayli noto‘g‘ri"); }
+    };
+    rd.readAsText(f);
+    this.value = "";
+  });
+
+  // ---------- tabs ----------
+  function route() {
+    var arx = location.hash === "#arxiv";
+    $("#view-yangi").hidden = arx; $("#view-arxiv").hidden = !arx;
+    $("#tab-yangi").setAttribute("aria-selected", String(!arx));
+    $("#tab-arxiv").setAttribute("aria-selected", String(arx));
+    if (arx) renderArchive();
+  }
+  $("#tab-yangi").addEventListener("click", function () { location.hash = "#yangi"; });
+  $("#tab-arxiv").addEventListener("click", function () { location.hash = "#arxiv"; });
+  window.addEventListener("hashchange", route);
+  route();
+
+  setTimeout(function () {
+    if (mode === "loading") $("#status").textContent = "Arxivga hali ulanib bo‘lmadi. Biroz kuting…";
+  }, 10000);
+  initStore();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}
+</script>
+</body>
+</html>
